@@ -1,0 +1,17 @@
+=== DATA PROYEK ===
+Buku: 120 | transaksi: 295 | mahasiswa: 40
+
+=== SETELAH PSEUDONIMISASI DAN MINIMISASI ===
+      id_pseudo  urutan id_buku
+0  653f13e68e76       0    B076
+1  653f13e68e76       1    B043
+2  653f13e68e76       2    B083
+3  653f13e68e76       3    B035
+4  653f13e68e76       4    B048
+
+=== K-ANONYMITY (40 mahasiswa) ===
+QI daftar buku lengkap                   : k =  1 | kelompok berisi < 5 orang: 40 dari 40
+QI dua topik terbanyak + jumlah pinjam   : k =  1 | kelompok berisi < 5 orang: 30 dari 30
+QI dua topik terbanyak                   : k =  1 | kelompok berisi < 5 orang: 23 dari 24
+QI topik teratas + kelompok jumlah pinjam: k =  1 | kelompok berisi < 5 orang:  6 dari 11
+QI topik teratas                         : k =  2 | kelompok berisi < 5 orang:  3 dari 8

@@ -1,0 +1,63 @@
+=== PERCOBAAN 1 ===
+Data latih: 700 | data uji: 300 (3T: 73, non-3T: 227)
+Model A (fitur akademik saja):
+             n  DO_aktual  base_rate_DO  selection_rate  recall_TPR    FPR  precision  TP  FN  FP   TN
+kelompok                                                                                             
+Non-3T    227         40         0.176            0.33       0.850  0.219      0.453  34   6  41  146
+3T         73         19         0.260            0.26       0.579  0.148      0.579  11   8   8   46
+
+=== PERCOBAAN 2 ===
+Fairness model A:
+ Demographic parity difference : -0.070
+ Disparate impact ratio        : 0.79 (aturan 80%: 0,8–1,25)
+ Equal opportunity difference  : -0.271
+ FPR difference                : -0.071
+
+=== PERCOBAAN 3 ===
+Korelasi jarak_km dengan daerah_3t: 0.88
+Model B (+ jarak_km):
+             n  DO_aktual  base_rate_DO  selection_rate  recall_TPR    FPR  precision  TP  FN  FP   TN
+kelompok                                                                                             
+Non-3T    227         40         0.176           0.273       0.725  0.176      0.468  29  11  33  154
+3T         73         19         0.260           0.493       0.789  0.389      0.417  15   4  21   33
+Fairness model B:
+ Demographic parity difference : +0.220
+ Disparate impact ratio        : 1.81 (aturan 80%: 0,8–1,25)
+ Equal opportunity difference  : +0.064
+ FPR difference                : +0.213
+Koefisien model B (fitur distandarkan):
+ ipk               -0.658
+kehadiran         -0.485
+sks_tidak_lulus    0.443
+jam_belajar        0.013
+jam_kerja          0.050
+jarak_km           0.451
+dtype: float64
+Model A: recall total=0.763 f1 total=0.588
+Model B: recall total=0.746 f1 total=0.561
+
+=== PERCOBAAN 4 ===
+Target recall (non-3T, CV) = 0.720 -> threshold 3T = 0.3
+Model C (model A + threshold per kelompok):
+             n  DO_aktual  base_rate_DO  selection_rate  recall_TPR    FPR  precision  TP  FN  FP   TN
+kelompok                                                                                             
+Non-3T    227         40         0.176           0.330       0.850  0.219      0.453  34   6  41  146
+3T         73         19         0.260           0.548       0.789  0.463      0.375  15   4  25   29
+Fairness model C:
+ Demographic parity difference : +0.218
+ Disparate impact ratio        : 1.66 (aturan 80%: 0,8–1,25)
+ Equal opportunity difference  : -0.061
+ FPR difference                : +0.244
+Model C: recall total=0.831 f1 total=0.563
+
+=== PERCOBAAN 5 ===
+Contoh data setelah pseudonimisasi:
+       id_pseudo ipk_kelompok jarak_kelompok  daerah_3t  drop_out
+0  04353846464d      2,5–3,0         <25 km          0         0
+1  fe681c571183         >3,5         <25 km          0         0
+2  17f902ec36d7      3,0–3,5      25–100 km          0         0
+3  9795b7ee8a79         >3,5         <25 km          0         0
+4  4b630eb6290d      3,0–3,5        >100 km          1         0
+QI mentah         : k =   1 | kelompok berisi < 5 orang: 990
+QI digeneralisasi : k =   2 | kelompok berisi < 5 orang: 2
+QI lebih umum     : k =  27 | kelompok berisi < 5 orang: 0
